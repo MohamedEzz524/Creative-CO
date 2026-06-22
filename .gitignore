@@ -1,0 +1,43 @@
+# ---- Next.js / Node ----
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- env & logs ----
+.env*
+!.env.example
+*.log
+npm-debug.log*
+
+# ---- OS noise ----
+.DS_Store
+Thumbs.db
+
+# ---- editor / tooling ----
+/.claude/
+/_shots/
+
+# ============================================================
+#  Pre-Next scratch & references — kept on disk, NOT shipped.
+#  (The site was first prototyped as plain HTML; these are the
+#   capture/verify scripts, reference screenshots and the
+#   original standalone pages.)
+# ============================================================
+/index.html
+/how-we-work.html
+/kiwebank.html
+/*.mjs
+!/next.config.mjs
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/.nojekyll
+/_reference/
+/_verify/
+/How We Work/
+/kiwebank Page/
+/saveweb2zip-com-midu-design/

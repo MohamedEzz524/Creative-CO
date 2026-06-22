@@ -1,0 +1,285 @@
+
+      /* ===================== KIWEBANK — page styles ===================== */
+
+      /* ---- Hero ---- */
+      .kb-hero {
+        position: relative;
+        padding: 150px 0 40px;
+        background:
+          radial-gradient(
+            96% 60% at 50% -10%,
+            #2f6cf0 0%,
+            #173f9e 22%,
+            #0b2762 38%,
+            #06163b 52%,
+            transparent 70%
+          ),
+          #04050b;
+      }
+      /* animated mesh-gradient canvas (clone of the reference's canvas bg) */
+      .kb-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .kb-hero .wrap-wide {
+        position: relative;
+        z-index: 2;
+      }
+      .kb-hero h1 {
+        font-size: clamp(48px, 8vw, 88px);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-align: center;
+      }
+      .kb-tags {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 18px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .kb-tags .dot {
+        opacity: 0.5;
+      }
+      .kb-intro {
+        display: flex;
+        justify-content: space-between;
+        gap: 60px;
+        max-width: 880px;
+        margin: 120px auto 0;
+        font-size: 18px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .kb-intro p {
+        max-width: 300px;
+      }
+      /* #3 — hero text pins, then scales + fades behind the card (lower z) */
+      .kb-herotext {
+        position: sticky;
+        top: 96px;
+        z-index: 1;
+        will-change: transform, opacity;
+      }
+      /* #4 — the blue showcase card sits above the text and scales up on scroll */
+      .kb-herocard {
+        position: relative;
+        z-index: 2;
+        margin: 90px auto 0;
+        max-width: 1360px;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #05070f;
+        box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6);
+        transform: scale(0.9);
+        transform-origin: center top;
+        will-change: transform;
+      }
+      .kb-herocard img {
+        width: 100%;
+        display: block;
+      }
+
+      /* ---- Case study (sticky rail + scrolling content) ---- */
+      .case {
+        position: relative;
+        z-index: 6;
+        padding: 110px 0 60px;
+        background: var(--bg);
+      }
+      .case .grid {
+        display: grid;
+        grid-template-columns: 400px minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+      }
+      .case-rail {
+        position: sticky;
+        top: 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .tab {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: #0e0e10;
+        padding: 22px 24px;
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .tab .tab-label {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .tab .tab-body {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        margin-top: 0;
+        transition:
+          max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.4s ease,
+          margin-top 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .tab .tab-body h2 {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+      }
+      .tab .tab-body p {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .tab.active {
+        background: #151517;
+      }
+      .tab.active .tab-label {
+        color: var(--ink);
+      }
+      .tab.active .tab-body {
+        max-height: 360px;
+        opacity: 1;
+        margin-top: 14px;
+      }
+
+      .block {
+        scroll-margin-top: 110px;
+      }
+      .block + .block {
+        margin-top: 28px;
+      }
+      .block > h3 {
+        font-size: 24px;
+        font-weight: 500;
+        margin: 6px 0 22px;
+      }
+      .show {
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #0e0e10;
+        border: 1px solid var(--line);
+        margin-bottom: 22px;
+        transform-origin: center top;
+        transition:
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.5s ease;
+        will-change: transform;
+      }
+      .show.leaving {
+        transform: scale(0.93);
+        opacity: 0.5;
+      }
+      .show img {
+        width: 100%;
+        display: block;
+      }
+      .show.pad {
+        padding: 40px;
+      }
+      /* overview brand card */
+      .brandcard {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        align-items: center;
+        gap: 24px;
+        padding: 40px;
+        background: linear-gradient(120deg, #101012, #0b0b0d);
+      }
+      .brandcard .kiwe-word {
+        font-size: clamp(48px, 7vw, 92px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        color: #fff;
+      }
+      .brandcard img {
+        border-radius: 14px;
+      }
+
+      /* ---- closing strip ---- */
+      .kb-close {
+        position: relative;
+        z-index: 6;
+        text-align: center;
+        padding: 130px 0;
+        background:
+          radial-gradient(
+            70% 90% at 50% 120%,
+            rgba(47, 128, 255, 0.18),
+            transparent 60%
+          ),
+          var(--bg);
+      }
+      .kb-close h2 {
+        max-width: 18ch;
+        margin: 0 auto;
+        font-size: clamp(30px, 4.5vw, 50px);
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+      .kb-close h2 em {
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 400;
+        color: #6ea0ff;
+      }
+      .kb-close .btn-light {
+        margin-top: 36px;
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 900px) {
+        .kb-intro {
+          flex-direction: column;
+          gap: 22px;
+          margin-top: 60px;
+        }
+        .kb-intro p {
+          max-width: none;
+        }
+        .case .grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        /* each tab card is full width, followed by its own images (JS moves
+           every .block right after its matching tab) */
+        .case-rail {
+          position: static;
+          flex-direction: column;
+          gap: 22px;
+        }
+        .tab {
+          flex: none;
+        }
+        .tab .tab-body {
+          max-height: none;
+          opacity: 1;
+          overflow: visible;
+          margin-top: 14px;
+        }
+        .case-rail .block {
+          margin: 4px 0 30px;
+        }
+        .case-rail .block > h3 {
+          display: none;
+        }
+        .case-main:empty {
+          display: none;
+        }
+        .brandcard {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+    

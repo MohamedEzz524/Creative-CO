@@ -1,0 +1,511 @@
+/* ============================================================
+ *  Creative & Co — shared base (fonts, tokens, reset, nav,
+ *  hover-menu, footer, reveal states). Modeled on midu.design.
+ * ========================================================== */
+
+/* ---- Fonts ---- */
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/Creative-CO/assets/fonts/PPNeueMontreal-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/Creative-CO/assets/fonts/PPNeueMontreal-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/Creative-CO/assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/Creative-CO/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---- Tokens ---- */
+:root {
+  --bg: #0a0a0b;
+  --ink: #f6f5f3;
+  --muted: rgba(246, 245, 243, 0.55);
+  --muted-2: rgba(246, 245, 243, 0.38);
+  --line: rgba(246, 245, 243, 0.1);
+  --card: #121214;
+  --card-2: #161618;
+  --accent: #ff5b2e;
+  --accent-2: #ff8a3d;
+  --radius: 28px;
+  --radius-sm: 16px;
+  --maxw: 1280px;
+  --pad: 80px;
+  --sans: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 500;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+/* Wide container (measured from reference = 1360px content / 40px gutters).
+   Used by the nav, the process "second section", and the footer. */
+.wrap-wide {
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+
+/* ---- Reveal base states (prevent FOUC before JS runs) ---- */
+.has-js:not(.reveal-done) [data-reveal],
+.has-js:not(.reveal-done) [data-reveal-stagger] > *,
+.has-js:not(.reveal-done) [data-rise],
+.has-js:not(.reveal-done) [data-hero] > *,
+.has-js:not(.reveal-done) [data-hero-item] {
+  opacity: 0;
+}
+
+/* ---- Top nav ---- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 4vw, 40px);
+  pointer-events: none;
+}
+.nav > * {
+  pointer-events: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.brand img {
+  width: 26px;
+  height: 26px;
+}
+.btn-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  background: #f6f5f3;
+  color: #0a0a0b;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 500;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+.btn-light:hover {
+  transform: translateY(-1px);
+  background: #fff;
+}
+.btn-light svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Morphing menu: the pill expands into itself (no separate overlay) ---- */
+.nav-menu {
+  position: relative;
+  background: rgba(18, 18, 20, 0.72);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0);
+  transition:
+    width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease,
+    box-shadow 0.4s ease;
+  will-change: width;
+  width: 252px;
+}
+.nav-menu.open {
+  width: 490px;
+  border-radius: 16px;
+  background: rgba(15, 15, 17, 0.92);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55);
+}
+.nm-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 13px 20px;
+  white-space: nowrap;
+  transition: padding 0.4s ease;
+}
+.nav-menu.open .nm-head {
+  padding: 16px 18px 14px;
+}
+.nm-head .menu {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+}
+.nm-head .menu svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.9;
+}
+.nm-head .slots {
+  font-size: 14px;
+  color: var(--muted);
+}
+.nm-label-midu,
+.nm-label-close {
+  display: none;
+}
+.nav-menu.open .nm-label-menu {
+  display: none;
+}
+.nav-menu.open .nm-label-midu {
+  display: inline;
+}
+/* in-panel "Get in touch" — only shown inside the mobile menu */
+.mp-cta {
+  display: none;
+}
+.nm-body {
+  max-height: 0;
+  opacity: 0;
+  padding: 0 8px;
+  transition:
+    max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease,
+    padding 0.4s ease;
+}
+.nav-menu.open .nm-body {
+  max-height: 560px;
+  opacity: 1;
+  padding-bottom: 8px;
+}
+.mp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-size: 24px;
+  font-weight: 400;
+  transition: background 0.22s ease;
+}
+.mp-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+/* subtle dividers between rows + under the header (matches reference) */
+.nav-menu.open .nm-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nm-body .mp-row + .mp-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mp-row img {
+  width: 95px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 16px;
+  flex: none;
+}
+.mp-sep {
+  height: 1px;
+  margin: 10px 14px;
+  background: var(--line);
+}
+.mp-social {
+  padding: 4px 16px 18px;
+}
+.mp-soc-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 12px;
+}
+.mp-social a {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+  transition: color 0.2s;
+}
+.mp-social a:hover {
+  color: var(--accent-2);
+}
+
+/* page dim while the menu is open */
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(4, 4, 5, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+html.menu-open .menu-scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  position: relative;
+  z-index: 6;
+  padding: 130px 0 40px;
+  background: var(--bg);
+}
+.site-footer .f-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.f-lead {
+  max-width: 540px;
+}
+.f-time {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 30px;
+}
+.f-clock-ic {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.site-footer h2 {
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  max-width: 15ch;
+}
+.f-lead .btn-light {
+  margin-top: 38px;
+}
+.f-cols {
+  display: flex;
+  gap: 90px;
+  flex-wrap: wrap;
+}
+.f-col h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-2);
+  margin-bottom: 22px;
+}
+.f-col a,
+.f-col p {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 13px;
+  transition: color 0.2s;
+}
+.f-col a:hover {
+  color: var(--muted);
+}
+.f-bottom {
+  margin-top: 110px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.f-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+}
+.f-legal a {
+  color: var(--muted-2);
+  transition: color 0.2s;
+}
+.f-legal a:hover {
+  color: var(--ink);
+}
+/* giant brand wordmark, clipped at the very bottom */
+.footer-wordmark {
+  margin-top: 70px;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(120px, 39vw, 750px);
+  line-height: 0.74;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    180deg,
+    #2a0a05 0%,
+    #7d1a0c 38%,
+    #cf2814 66%,
+    #ff5230 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --pad: 22px;
+  }
+  .wrap-wide {
+    padding-inline: 22px;
+  }
+  .site-footer .f-top {
+    flex-direction: column;
+    gap: 52px;
+  }
+  .f-cols {
+    gap: 60px;
+  }
+  .footer-wordmark {
+    margin-top: 48px;
+  }
+  .nav {
+    padding: 16px 20px;
+  }
+  .btn-light.nav-cta {
+    display: none;
+  }
+  /* mobile pill is anchored top-right, out of the flex row, so it can grow
+     left + down on open without overflowing or shoving the brand */
+  .nav-menu {
+    position: fixed;
+    top: 14px;
+    right: 20px;
+    left: auto;
+    width: 100px;
+  }
+  .nav-menu .slots {
+    display: none;
+  }
+  .nm-head {
+    padding: 11px 17px;
+    justify-content: flex-end;
+  }
+  .nav-menu.open {
+    width: min(88vw, 360px);
+  }
+  /* on mobile the open label reads "Close" */
+  .nav-menu.open .nm-label-midu {
+    display: none;
+  }
+  .nav-menu.open .nm-label-close {
+    display: inline;
+  }
+  .mp-row {
+    font-size: 20px;
+  }
+  /* socials + an in-panel Get-in-touch sit on one row */
+  .mp-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 16px 16px;
+  }
+  .mp-social {
+    padding: 0;
+  }
+  .mp-cta {
+    display: inline-flex;
+    flex: none;
+    padding: 12px 18px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
