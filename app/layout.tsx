@@ -22,6 +22,21 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Import map for the home hero's Three.js modules. The unpkg
+            examples/jsm addons (EffectComposer, UnrealBloomPass, …) import the
+            bare specifier "three" internally, which needs this map. Must be in
+            <head>, before any module script. Unused by the other two pages. */}
+        <script
+          type="importmap"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              imports: {
+                three: "https://unpkg.com/three@0.161.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/",
+              },
+            }),
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
